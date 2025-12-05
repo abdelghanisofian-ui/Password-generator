@@ -1,0 +1,11 @@
+Project: Password Generator
+Team: Sofian Abdelghani
+
+Links:
+Trello Board: https://trello.com/invite/b/69285ef38ae68b72a5d208a3/ATTI8ff357278c72b72ebe76f7d87fe73c696C66D830/mein-trello-board
+Figma Prototype: https://www.figma.com/proto/yXYLkgdcyw2D437ja3ce5c/Password-Generator-Prototype-Sofian?node-id=5-51&starting-point-node-id=5%3A51&t=dklTeGqPsRJXB1XI-1 
+Development Steps:
+1. Planning in Trello (created lists: To Do, Doing, Done)
+2. Created UI concept in Figma (prototyping screens)
+3. Developed final working version in Python + Flask
+4. Built executable using PyInstaller

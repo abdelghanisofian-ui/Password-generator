@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+  <main class="card">
+    <h1>Password Generator</h1>
+
+    <form method="post" class="form">
+      <label>
+        Länge:
+        <input type="number" name="length" min="4" max="128" value="{{ params.length }}">
+      </label>
+
+      <label><input type="checkbox" name="lower" {% if params.lower %}checked{% endif %}> Kleinbuchstaben (a-z)</label>
+      <label><input type="checkbox" name="upper" {% if params.upper %}checked{% endif %}> Großbuchstaben (A-Z)</label>
+      <label><input type="checkbox" name="digits" {% if params.digits %}checked{% endif %}> Zahlen (0-9)</label>
+      <label><input type="checkbox" name="symbols" {% if params.symbols %}checked{% endif %}> Sonderzeichen</label>
+
+      <div class="buttons">
+        <button type="submit">Generate</button>
+        <button type="button" id="copyBtn">Copy</button>
+      </div>
+    </form>
+
+    <div class="output">
+      <label>Generated password</label>
+      <input id="passwordField" type="text" readonly value="{{ password or '' }}">
+    </div>
+
+    <p class="note">Hinweis: Das Passwort wird nicht gespeichert. Nutze HTTPS im Produktivbetrieb.</p>
+  </main>
+
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+    const pwField = document.getElementById('passwordField');
+
+    copyBtn.addEventListener('click', () => {
+      if (!pwField.value) return;
+      navigator.clipboard.writeText(pwField.value).then(() => {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => copyBtn.textContent = 'Copy', 1500);
+      }).catch(() => {
+        alert('Kopieren nicht möglich — bitte manuell markieren und kopieren.');
+      });
+    });
+  </script>
+</body>
+</html>
